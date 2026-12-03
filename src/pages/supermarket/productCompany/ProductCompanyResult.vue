@@ -87,6 +87,7 @@ export default {
 				{ title: "Identity", key: "identity", cellProps: { class: "df-identity" } },
 				{ title: "Company", key: "company", align: "start", value: item => item.company?.fantasyName || item.company?.name || "" },
 				{ title: "Code", key: "code", align: "start" },
+				{ title: "EAN Code", key: "codeEan", align: "start" },
 				{ title: "Description", key: "description", align: "start" },
 				{ title: "Product Details", key: "productCategoryName", align: "start", value: item => traceProductDetails(item.product) },
 				{ title: "Barcode", key: "barcode", align: "start", value: item => item.product?.barcode ?? "" },
