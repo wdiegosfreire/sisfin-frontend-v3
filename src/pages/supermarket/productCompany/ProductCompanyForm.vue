@@ -1,19 +1,28 @@
 <template>
-	<v-dialog v-model="appStore.globalDialog" width="1100">
+	<v-dialog v-model="appStore.globalDialog" width="1200">
 		<v-card class="mb-3">
 			<v-toolbar>
 				<v-toolbar-title>Edit Product Company</v-toolbar-title>
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid>
-					<v-text-field label="Identity" readonly :model-value="productCompany.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Company" readonly :model-value="traceCompany(productCompany.company)" />
-					<v-text-field label="Code" readonly :model-value="productCompany.code" />
-					<v-text-field label="Description" readonly :model-value="productCompany.description" />
-				</df-grid>
+				<v-row dense>
+					<v-col cols="12">
+						<v-text-field label="Identity" readonly :model-value="productCompany.identity" />
+					</v-col>
+					<v-col cols="12" md="4">
+						<v-text-field label="Company" readonly :model-value="traceCompany(productCompany.company)" />
+					</v-col>
+					<v-col cols="12" md="4">
+						<v-text-field label="Description" readonly :model-value="productCompany.description" />
+					</v-col>
+					<v-col cols="6" md="2">
+						<v-text-field label="Code" readonly :model-value="productCompany.code" />
+					</v-col>
+					<v-col cols="6" md="2">
+						<v-text-field label="EAN Code" readonly :model-value="productCompany.codeEan" />
+					</v-col>
+				</v-row>
 
 				<v-data-table
 					v-model="selectedProductIdentities"
@@ -52,16 +61,12 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
-
 import message from "@/components/mixins/message.js";
 
 import { traceProductDetails } from "@/utils/filters.js";
 
 export default {
 	name: "ProductCompanyForm",
-
-	components: { DfGrid },
 
 	mixins: [ message ],
 
