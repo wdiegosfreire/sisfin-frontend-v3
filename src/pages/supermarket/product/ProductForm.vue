@@ -9,26 +9,35 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="product.identity">
-					<v-text-field label="Identity" readonly v-model="product.identity" />
-				</df-grid>
-				<df-grid>
-					<v-autocomplete label="Product Category" v-model="product.productCategory" item-title="name" item-value="identity" :items="productCategoryListCombo" return-object autofocus />
-					<v-autocomplete label="Brand" v-model="product.brand" item-title="name" item-value="identity" :items="brandListCombo" return-object />
-				</df-grid>
-				<df-grid>
-					<df-grid column="fixed-2">
+				<v-row dense>
+					<v-col v-if="product.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="product.identity" />
+					</v-col>
+
+					<v-col cols="12" md="6">
+						<v-autocomplete label="Product Category" v-model="product.productCategory" item-title="name" item-value="identity" :items="productCategoryListCombo" return-object autofocus />
+					</v-col>
+					<v-col cols="12" md="6">
+						<v-autocomplete label="Brand" v-model="product.brand" item-title="name" item-value="identity" :items="brandListCombo" return-object />
+					</v-col>
+
+					<v-col cols="6" md="3">
 						<v-text-field label="Items per Barcode" type="number" min="1" v-model.number="product.itemPerBarcode" />
+					</v-col>
+					<v-col cols="6" md="3">
 						<v-text-field label="Quantity per Item" type="number" min="1" v-model.number="product.quantityPerItem" />
-					</df-grid>
-					<df-grid column="fixed-2">
+					</v-col>
+					<v-col cols="6" md="3">
 						<v-autocomplete label="Measurement Unit" v-model="product.measurementUnit" :item-title="traceMeasurementUnit" item-value="identity" :items="measurementUnitListCombo" return-object />
+					</v-col>
+					<v-col cols="6" md="3">
 						<v-text-field label="Barcode" v-model="product.barcode" />
-					</df-grid>
-				</df-grid>
-				<df-grid>
-					<v-switch label="Favorite" v-model="product.isFavorite" color="primary" true-icon="mdi-check" false-icon="mdi-close" inset />
-				</df-grid>
+					</v-col>
+
+					<v-col cols="12">
+						<v-switch label="Favorite" v-model="product.isFavorite" color="primary" true-icon="mdi-check" false-icon="mdi-close" inset />
+					</v-col>
+				</v-row>
 
 				<v-divider class="my-4" />
 
@@ -95,14 +104,10 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
-
 import message from "@/components/mixins/message.js";
 
 export default {
 	name: "ProductForm",
-
-	components: { DfGrid },
 
 	mixins: [ message ],
 
