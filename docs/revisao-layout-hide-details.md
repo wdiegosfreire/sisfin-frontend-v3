@@ -23,7 +23,7 @@ O `df-grid` tem `grid-row-gap: 8px` apenas **dentro** de um mesmo grid. Entre um
 
 - [x] `src/pages/statement/bank/BankForm.vue`
 - [ ] `src/pages/statement/statement/StatementForm.vue`
-- [ ] `src/pages/statement/statementPattern/StatementPatternForm.vue`
+- [x] `src/pages/statement/statementPattern/StatementPatternForm.vue`
 - [x] `src/pages/statement/statementType/StatementTypeForm.vue`
 - [ ] `src/pages/supermarket/brand/BrandForm.vue`
 - [ ] `src/pages/supermarket/measurementUnit/MeasurementUnitForm.vue`

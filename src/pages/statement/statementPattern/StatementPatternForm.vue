@@ -1,5 +1,5 @@
 <template>
-	<v-dialog v-model="appStore.globalDialog" width="800">
+	<v-dialog v-model="appStore.globalDialog" width="1000">
 		<v-card class="mb-3">
 			<v-toolbar>
 				<v-toolbar-title>
@@ -9,30 +9,35 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="statementPattern.identity">
-					<v-text-field label="Identity" readonly v-model="statementPattern.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Comparator" v-model="statementPattern.comparator" :readonly="Boolean(statementPattern.identity)" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Description" v-model="statementPattern.description" autofocus />
-				</df-grid>
-				<df-grid>
-					<v-autocomplete label="Location" v-model="statementPattern.location" item-title="name" item-value="identity" :items="locationListCombo" return-object />
-				</df-grid>
-				<df-grid>
-					<df-autocomplete-account label="Source Account" v-model="statementPattern.accountSource" :items="accountListComboTarget" validate-as="source" />
-				</df-grid>
-				<df-grid>
-					<df-autocomplete-account label="Target Account" v-model="statementPattern.accountTarget" :items="accountListComboTarget" validate-as="target" />
-				</df-grid>
-				<df-grid>
-					<v-autocomplete label="Payment Method" v-model="statementPattern.paymentMethod" item-title="name" item-value="identity" :items="paymentMethodListCombo" return-object />
-				</df-grid>
-				<df-grid>
-					<v-autocomplete v-model="statementPattern.statementType" label="Statement Type" :item-title="traceStatementType" item-value="identity" :items="statementTypeListCombo" return-object />
-				</df-grid>
+				<v-row dense>
+					<v-col v-if="statementPattern.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="statementPattern.identity" />
+					</v-col>
+
+					<v-col cols="12" md="6">
+						<v-text-field label="Comparator" v-model="statementPattern.comparator" :readonly="Boolean(statementPattern.identity)" />
+					</v-col>
+					<v-col cols="12" md="6">
+						<v-text-field label="Description" v-model="statementPattern.description" autofocus />
+					</v-col>
+
+					<v-col cols="12">
+						<df-autocomplete-account label="Source Account" v-model="statementPattern.accountSource" :items="accountListComboTarget" validate-as="source" />
+					</v-col>
+					<v-col cols="12">
+						<df-autocomplete-account label="Target Account" v-model="statementPattern.accountTarget" :items="accountListComboTarget" validate-as="target" />
+					</v-col>
+
+					<v-col cols="12">
+						<v-autocomplete label="Location" v-model="statementPattern.location" item-title="name" item-value="identity" :items="locationListCombo" return-object />
+					</v-col>
+					<v-col cols="12" md="6">
+						<v-autocomplete label="Payment Method" v-model="statementPattern.paymentMethod" item-title="name" item-value="identity" :items="paymentMethodListCombo" return-object />
+					</v-col>
+					<v-col cols="12" md="6">
+						<v-autocomplete v-model="statementPattern.statementType" label="Statement Type" :item-title="traceStatementType" item-value="identity" :items="statementTypeListCombo" return-object />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -49,7 +54,6 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfAutocompleteAccount from "@/components/df-autocomplete/AutocompleteAccount.vue";
 
 import message from "@/components/mixins/message.js";
@@ -57,7 +61,7 @@ import message from "@/components/mixins/message.js";
 export default {
 	name: "StatementPatternForm",
 
-	components: { DfGrid, DfAutocompleteAccount },
+	components: { DfAutocompleteAccount },
 
 	mixins: [ message],
 
