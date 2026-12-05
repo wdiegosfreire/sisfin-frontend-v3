@@ -1,50 +1,68 @@
 <template>
-	<df-grid>
-		<v-autocomplete v-model="selectedMonth"
-			autofocus
-			label="Month"
-			item-title="monthName"
-			item-value="monthNumber"
-			:items="monthList"
-			:style="ignoreMonth ? 'opacity: 0.5' : 'opacity: 1'"
-			:readonly="ignoreMonth"
-			@update:modelValue="periodChange()">
+	<!--
+		The order of the columns changes with the window width, without duplicating the buttons:
+		- md and wider: [decrease square] [month grows] [year grows] [increase square]
+		- narrower:     [month 6] [year 6]
+		                [decrease square, left] [increase square, right]
 
-			<template #prepend v-if="allowDecreaseIncrease">
-				<v-icon @click.stop="decreasePeriod()" color="primary" class="chevron">mdi-chevron-left-circle</v-icon>
-			</template>
-			<template #append-inner v-if="allowPartialSearch">
-				<v-icon @click.stop="ignoreMonthChange()" color="primary" class="switch">{{ getMonthAppendInnerIcon() }}</v-icon>
-			</template>
-		</v-autocomplete>
+		mb-1 replaces the dense row's negative bottom margin (-4px) with +4px, so the space below the
+		component (4px column padding + 4px margin = 8px) matches the gutter between dense grid rows.
+	-->
+	<v-row dense class="mb-1">
+		<v-col v-if="allowDecreaseIncrease" cols="6" md="auto" order="3" order-md="1" class="d-flex justify-start">
+			<v-btn @click.stop="decreasePeriod()" title="Previous period" color="primary" variant="tonal" width="56" min-width="56" height="56">
+				<v-icon size="28">mdi-chevron-left-circle</v-icon>
+			</v-btn>
+		</v-col>
 
-		<v-text-field v-model="selectedYear"
-			type="text"
-			label="Year"
-			maxlength="4"
-			:style="ignoreYear ? 'opacity: 0.5' : 'opacity: 1'"
-			:readonly="ignoreYear"
-			@input="periodChange();"
-			@click:append-inner="ignoreYearChange()">
+		<v-col cols="6" md order="1" order-md="2">
+			<v-autocomplete v-model="selectedMonth"
+				autofocus
+				hide-details
+				label="Month"
+				item-title="monthName"
+				item-value="monthNumber"
+				:items="monthList"
+				:style="ignoreMonth ? 'opacity: 0.5' : 'opacity: 1'"
+				:readonly="ignoreMonth"
+				@update:modelValue="periodChange()">
 
-			<template #append v-if="allowDecreaseIncrease">
-				<v-icon @click.stop="increasePeriod()" color="primary" class="chevron">mdi-chevron-right-circle</v-icon>
-			</template>
-			<template #append-inner v-if="allowPartialSearch">
-				<v-icon @click.stop="ignoreYearChange()" color="primary" class="switch">{{ getYearAppendInnerIcon() }}</v-icon>
-			</template>
-		</v-text-field>
-	</df-grid>
+				<template #append-inner v-if="allowPartialSearch">
+					<v-icon @click.stop="ignoreMonthChange()" color="primary" class="switch">{{ getMonthAppendInnerIcon() }}</v-icon>
+				</template>
+			</v-autocomplete>
+		</v-col>
+
+		<v-col cols="6" md order="2" order-md="3">
+			<v-text-field v-model="selectedYear"
+				type="text"
+				hide-details
+				label="Year"
+				maxlength="4"
+				:style="ignoreYear ? 'opacity: 0.5' : 'opacity: 1'"
+				:readonly="ignoreYear"
+				@input="periodChange();"
+				@click:append-inner="ignoreYearChange()">
+
+				<template #append-inner v-if="allowPartialSearch">
+					<v-icon @click.stop="ignoreYearChange()" color="primary" class="switch">{{ getYearAppendInnerIcon() }}</v-icon>
+				</template>
+			</v-text-field>
+		</v-col>
+
+		<v-col v-if="allowDecreaseIncrease" cols="6" md="auto" order="4" order-md="4" class="d-flex justify-end">
+			<v-btn @click.stop="increasePeriod()" title="Next period" color="primary" variant="tonal" width="56" min-width="56" height="56">
+				<v-icon size="28">mdi-chevron-right-circle</v-icon>
+			</v-btn>
+		</v-col>
+	</v-row>
 </template>
 
 <script>
-import DfGrid from "../../components/grid/Grid.vue";
 import message from "../../components/mixins/message.js";
 
 export default {
 	name: "DfPeriod",
-
-	components: { DfGrid },
 
 	mixins: [ message ],
 
@@ -165,10 +183,6 @@ export default {
 </script>
 
 <style scoped>
-.chevron {
-	font-size: 28px;
-}
-
 .switch {
 	font-size: 30px;
 }
