@@ -11,7 +11,7 @@
 		hover
 	>
 		<template v-slot:top>
-			<v-text-field v-model="search" label="Filter" prepend-inner-icon="mdi-magnify" variant="outlined" density="compact" hide-details clearable class="mb-4" />
+			<v-text-field v-model="search" label="Filter" prepend-inner-icon="mdi-magnify" variant="outlined" density="compact" clearable class="mb-4" />
 		</template>
 
 		<template v-slot:[`item.identity`]="{ item }">

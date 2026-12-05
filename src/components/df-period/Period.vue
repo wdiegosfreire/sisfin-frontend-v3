@@ -18,7 +18,6 @@
 		<v-col cols="6" md order="1" order-md="2">
 			<v-autocomplete v-model="selectedMonth"
 				autofocus
-				hide-details
 				label="Month"
 				item-title="monthName"
 				item-value="monthNumber"
@@ -36,7 +35,6 @@
 		<v-col cols="6" md order="2" order-md="3">
 			<v-text-field v-model="selectedYear"
 				type="text"
-				hide-details
 				label="Year"
 				maxlength="4"
 				:style="ignoreYear ? 'opacity: 0.5' : 'opacity: 1'"
