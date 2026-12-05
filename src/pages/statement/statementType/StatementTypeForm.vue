@@ -9,14 +9,20 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="statementType.identity" >
-					<v-text-field label="Identity" readonly v-model="statementType.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Name" v-model="statementType.name" autofocus />
-				</df-grid>
-				<v-autocomplete label="Bank" v-model="statementType.bank" item-title="name" item-value="identity" :items="bankListCombo" return-object />
-				<df-autocomplete-account label="Source Account" v-model="statementType.accountSource" :items="accountListComboSource" validate-as="source" />
+				<v-row dense>
+					<v-col v-if="statementType.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="statementType.identity" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Name" v-model="statementType.name" autofocus />
+					</v-col>
+					<v-col cols="12">
+						<v-autocomplete label="Bank" v-model="statementType.bank" item-title="name" item-value="identity" :items="bankListCombo" return-object />
+					</v-col>
+					<v-col cols="12">
+						<df-autocomplete-account label="Source Account" v-model="statementType.accountSource" :items="accountListComboSource" validate-as="source" />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -33,7 +39,6 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfAutocompleteAccount from "@/components/df-autocomplete/AutocompleteAccount.vue";
 
 // Mixins
@@ -42,7 +47,7 @@ import message from "@/components/mixins/message.js";
 export default {
 	name: "StatementTypeForm",
 
-	components: { DfGrid, DfAutocompleteAccount },
+	components: { DfAutocompleteAccount },
 
 	mixins: [ message ],
 
