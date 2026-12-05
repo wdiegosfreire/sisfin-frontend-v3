@@ -9,18 +9,20 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="brand.identity">
-					<v-text-field label="Identity" readonly v-model="brand.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Name" v-model="brand.name" autofocus />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Email" v-model="brand.email" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Website" v-model="brand.website" />
-				</df-grid>
+				<v-row dense>
+					<v-col v-if="brand.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="brand.identity" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Name" v-model="brand.name" autofocus />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Email" v-model="brand.email" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Website" v-model="brand.website" />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -37,14 +39,10 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "../../../components/grid/Grid.vue";
-
 import message from "../../../components/mixins/message.js";
 
 export default {
 	name: "BrandForm",
-
-	components: { DfGrid },
 
 	mixins: [ message],
 
