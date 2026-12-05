@@ -22,7 +22,7 @@ O `df-grid` tem `grid-row-gap: 8px` apenas **dentro** de um mesmo grid. Entre um
 ### Formulários
 
 - [x] `src/pages/statement/bank/BankForm.vue`
-- [ ] `src/pages/statement/statement/StatementForm.vue`
+- [x] `src/pages/statement/statement/StatementForm.vue`
 - [x] `src/pages/statement/statementPattern/StatementPatternForm.vue`
 - [x] `src/pages/statement/statementType/StatementTypeForm.vue`
 - [x] `src/pages/supermarket/brand/BrandForm.vue`
@@ -59,7 +59,7 @@ O espaço removido ficava entre os campos e/ou entre o último campo e os botõe
 
 - [ ] `src/pages/user/User.vue` — login: E-mail e Password em sequência, sem grid; **provavelmente colados**
 - [ ] `src/pages/supermarket/productCompany/ProductCompanyTaxCouponForm.vue` — `v-file-input` mais próximo dos botões Confirm/Clear/Close
-- [ ] `src/pages/statement/statement/StatementForm.vue` — campos StatementType e Statement File na abertura do extrato
+- [x] `src/pages/statement/statement/StatementForm.vue` — campos StatementType e Statement File na abertura do extrato
 
 ---
 

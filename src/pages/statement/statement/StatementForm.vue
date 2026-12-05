@@ -1,5 +1,5 @@
 <template>
-	<v-dialog v-model="appStore.globalDialog" width="95vw" :height="statement.identity ? '95vh' : ''">
+	<v-dialog v-model="appStore.globalDialog" :width="statement.identity ? '95vw' : 800" :height="statement.identity ? '95vh' : ''">
 		<v-card class="mb-3">
 			<v-toolbar>
 				<v-toolbar-title v-if="!statement.identity">Import Statement</v-toolbar-title>
@@ -9,32 +9,56 @@
 
 			<span v-if="!statement.identity">
 				<v-card-text>
-					<v-autocomplete v-model="bankComboSelected" label="Bank" item-title="name" item-value="identity" :items="bankListCombo" @update:modelValue="$emit('accessRegistration', bankComboSelected)" return-object autofocus />
-					<v-autocomplete v-model="statementTypeComboSelected" label="StatementType" item-title="name" item-value="identity" :items="statementTypeListCombo" return-object />
-					<v-file-input v-model="statement.statementFile" label="Statement File" append-icon="mdi-file" prepend-icon=""></v-file-input>
+					<v-row dense>
+						<v-col cols="12" md="6">
+							<v-autocomplete v-model="bankComboSelected" label="Bank" item-title="name" item-value="identity" :items="bankListCombo" @update:modelValue="$emit('accessRegistration', bankComboSelected)" return-object autofocus />
+						</v-col>
+						<v-col cols="12" md="6">
+							<v-autocomplete v-model="statementTypeComboSelected" label="Statement Type" item-title="name" item-value="identity" :items="statementTypeListCombo" return-object />
+						</v-col>
+						<v-col cols="12">
+							<v-file-input v-model="statement.statementFile" label="Statement File" append-icon="mdi-file" prepend-icon=""></v-file-input>
+						</v-col>
+					</v-row>
 				</v-card-text>
 			</span>
 			<span v-else>
 				<v-card-title>{{ statement.month }}/{{ statement.year }} :: {{ statement.statementType.bank.name }} :: {{ statement.statementType.name }}</v-card-title>
 				<v-card-text>
-					<df-grid column="auto-md" spaced>
-						<df-output-text label="Identity">{{ statement.identity }}</df-output-text>
-						<df-output-text label="Opening Balance">{{ currency(statement.openingBalance) }}</df-output-text>
-						<df-output-text label="Closing Balance">{{ currency(statement.closingBalance) }}</df-output-text>
-						<df-output-text label="Status" class="bold" :color="statement.isClosed ? 'green' : 'red'">{{ statement.isClosed ? "Closed" : "Opened" }}</df-output-text>
-						<df-output-text label="Source">{{ traceAccount(statement.statementType.accountSource) }}</df-output-text>
-					</df-grid>
+					<v-row dense class="mb-1">
+						<v-col cols="12" sm="6" lg>
+							<df-output-text label="Identity">{{ statement.identity }}</df-output-text>
+						</v-col>
+						<v-col cols="12" sm="6" lg>
+							<df-output-text label="Opening Balance">{{ currency(statement.openingBalance) }}</df-output-text>
+						</v-col>
+						<v-col cols="12" sm="6" lg>
+							<df-output-text label="Closing Balance">{{ currency(statement.closingBalance) }}</df-output-text>
+						</v-col>
+						<v-col cols="12" sm="6" lg>
+							<df-output-text label="Status" class="bold" :color="statement.isClosed ? 'green' : 'red'">{{ statement.isClosed ? "Closed" : "Opened" }}</df-output-text>
+						</v-col>
+						<v-col cols="12" sm="6" lg>
+							<df-output-text label="Source">{{ traceAccount(statement.statementType.accountSource) }}</df-output-text>
+						</v-col>
+					</v-row>
 
 					<div class="scroll-area">
 						<v-card variant="outlined" border="sm opacity-20" class="mt-3" v-for="(statementItem, index) in statement.statementItemList" :key="statementItem.identity">
 							<v-card-title>{{ index + 1 }}. {{ statementItem.description }}</v-card-title>
 
 							<v-card-text>
-								<df-grid column="auto-sm" spaced>
-									<df-output-text label="Date">{{ toBrasilianDate(statementItem.movementDate) }}</df-output-text>
-									<df-output-text label="Value">{{ currency(statementItem.movementValue) }}</df-output-text>
-									<df-output-text label="Document Number">{{ statementItem.documentNumber ? statementItem.documentNumber : "-"}}</df-output-text>
-								</df-grid>
+								<v-row dense>
+									<v-col cols="12" sm="4">
+										<df-output-text label="Date">{{ toBrasilianDate(statementItem.movementDate) }}</df-output-text>
+									</v-col>
+									<v-col cols="12" sm="4">
+										<df-output-text label="Value">{{ currency(statementItem.movementValue) }}</df-output-text>
+									</v-col>
+									<v-col cols="12" sm="4">
+										<df-output-text label="Document Number">{{ statementItem.documentNumber ? statementItem.documentNumber : "-"}}</df-output-text>
+									</v-col>
+								</v-row>
 							</v-card-text>
 
 							<span v-if="!statementItem.isExported && statementItem.props.similarMovementList.length > 0">
@@ -65,64 +89,82 @@
 
 								<v-expand-transition>
 									<v-card-text v-show="statementItem.isVisible">
-										<df-grid column="auto-md" fluid>
-											<v-autocomplete v-model="isInstallmentPlan" :disabled="statementItem.operationType == 'C'" label="Is Installment Plan?" item-title="name" item-value="value" :items="yesNoCombo" />
-											<v-autocomplete v-model="isFirstInstallment"
-												label="Is First Installment?"
-												item-title="name"
-												item-value="value"
-												:items="yesNoCombo"
-												:disabled="!isInstallmentPlan">
-											</v-autocomplete>
-										</df-grid>
+										<v-row dense>
+											<v-col cols="12" md="6">
+												<v-autocomplete v-model="isInstallmentPlan" :disabled="statementItem.operationType == 'C'" label="Is Installment Plan?" item-title="name" item-value="value" :items="yesNoCombo" />
+											</v-col>
+											<v-col cols="12" md="6">
+												<v-autocomplete v-model="isFirstInstallment"
+													label="Is First Installment?"
+													item-title="name"
+													item-value="value"
+													:items="yesNoCombo"
+													:disabled="!isInstallmentPlan">
+												</v-autocomplete>
+											</v-col>
 
-										<v-card v-if="isInstallmentPlan" class="mb-5">
-											<v-card-text v-if="isInstallmentPlan && isFirstInstallment">
-												<v-text-field label="Installment Total Amount" v-model="statementItem.props.installmentAmount" />
-											</v-card-text>
-											<v-card-text v-if="isInstallmentPlan && !isFirstInstallment">
-												<v-radio-group v-model="objectiveMovementSelected" @update:model-value="selectItem(statementItem)">
-													<v-table>
-														<thead>
-															<tr>
-																<th>Description</th>
-																<th>Installment</th>
-																<th>Location</th>
-																<th>Due Date</th>
-																<th>Payment Date</th>
-																<th>Value</th>
-																<th style="width: 1px;"></th>
-															</tr>
-														</thead>
-														<tbody>
-															<tr v-for="objectiveMovement in objectiveMovementListInstallmentPlan" :key="objectiveMovement.identity">
-																<td>{{ objectiveMovement.objective.description }}</td>
-																<td>{{ objectiveMovement.installment }}/{{ objectiveMovement.objective.installmentAmount }}</td>
-																<td>{{ objectiveMovement.objective.location?.name }}</td>
-																<td>{{ toBrasilianDate(objectiveMovement.paymentDate) }}</td>
-																<td>{{ currency(objectiveMovement.value) }}</td>
-																<td style="padding: none"><v-radio :value="objectiveMovement" /></td>
-															</tr>
-														</tbody>
-													</v-table>
-												</v-radio-group>
-											</v-card-text>
-										</v-card>
+											<v-col v-if="isInstallmentPlan" cols="12">
+												<v-card>
+													<v-card-text v-if="isInstallmentPlan && isFirstInstallment">
+														<v-text-field label="Installment Total Amount" v-model="statementItem.props.installmentAmount" />
+													</v-card-text>
+													<v-card-text v-if="isInstallmentPlan && !isFirstInstallment">
+														<v-radio-group v-model="objectiveMovementSelected" @update:model-value="selectItem(statementItem)">
+															<v-table>
+																<thead>
+																	<tr>
+																		<th>Description</th>
+																		<th>Installment</th>
+																		<th>Location</th>
+																		<th>Due Date</th>
+																		<th>Payment Date</th>
+																		<th>Value</th>
+																		<th style="width: 1px;"></th>
+																	</tr>
+																</thead>
+																<tbody>
+																	<tr v-for="objectiveMovement in objectiveMovementListInstallmentPlan" :key="objectiveMovement.identity">
+																		<td>{{ objectiveMovement.objective.description }}</td>
+																		<td>{{ objectiveMovement.installment }}/{{ objectiveMovement.objective.installmentAmount }}</td>
+																		<td>{{ objectiveMovement.objective.location?.name }}</td>
+																		<td>{{ toBrasilianDate(objectiveMovement.paymentDate) }}</td>
+																		<td>{{ currency(objectiveMovement.value) }}</td>
+																		<td style="padding: none"><v-radio :value="objectiveMovement" /></td>
+																	</tr>
+																</tbody>
+															</v-table>
+														</v-radio-group>
+													</v-card-text>
+												</v-card>
+											</v-col>
 
-										<df-grid column="auto-lg" fluid>
-											<v-text-field v-model="statementItem.descriptionNew" label="New Description" :readonly="isReadonly" />
-											<df-autocomplete-account v-model="statementItem.accountSource" :readonly="isReadonly" v-if="statementItem.operationType == 'C'" label="Source Account" :items="accountListComboSource" validate-as="source" clearable />
-											<df-autocomplete-account v-model="statementItem.accountTarget" :readonly="isReadonly" v-if="statementItem.operationType == 'D'" label="Target Account" :items="accountListComboTarget" validate-as="target" :clearable="!isReadonly" />
-										</df-grid>
-										<df-grid column="auto-md" fluid>
-											<v-autocomplete v-model="statementItem.location" label="Location" item-title="name" item-value="identity" :items="locationListCombo" :readonly="isReadonly" :clearable="!isReadonly" return-object />
-											<v-autocomplete v-model="statementItem.paymentMethod" label="Payment Method" item-title="name" item-value="identity" :items="paymentMethodListCombo" :readonly="isReadonly" :clearable="!isReadonly" return-object />
-										</df-grid>
-										<df-grid column="auto-md" fluid>
-											<v-btn v-if="!isInstallmentPlan || isFirstInstallment" @click="executeEdition(statementItem, 'createObjective')" class="mr-3" variant="tonal" small>Export and Create Movement</v-btn>
-											<v-btn v-if="isInstallmentPlan && !isFirstInstallment" @click="executeEdition(statementItem, 'addInstallment')" class="mr-3" variant="tonal" small>Export and Add Installment</v-btn>
-											<v-btn @click="executeEdition(statementItem, '')" variant="tonal" small>Export without Create Movement</v-btn>
-										</df-grid>
+											<v-col cols="12" md="6">
+												<v-text-field v-model="statementItem.descriptionNew" label="New Description" :readonly="isReadonly" />
+											</v-col>
+											<v-col v-if="statementItem.operationType == 'C'" cols="12" md="6">
+												<df-autocomplete-account v-model="statementItem.accountSource" :readonly="isReadonly" label="Source Account" :items="accountListComboSource" validate-as="source" clearable />
+											</v-col>
+											<v-col v-if="statementItem.operationType == 'D'" cols="12" md="6">
+												<df-autocomplete-account v-model="statementItem.accountTarget" :readonly="isReadonly" label="Target Account" :items="accountListComboTarget" validate-as="target" :clearable="!isReadonly" />
+											</v-col>
+
+											<v-col cols="12" md="6">
+												<v-autocomplete v-model="statementItem.location" label="Location" item-title="name" item-value="identity" :items="locationListCombo" :readonly="isReadonly" :clearable="!isReadonly" return-object />
+											</v-col>
+											<v-col cols="12" md="6">
+												<v-autocomplete v-model="statementItem.paymentMethod" label="Payment Method" item-title="name" item-value="identity" :items="paymentMethodListCombo" :readonly="isReadonly" :clearable="!isReadonly" return-object />
+											</v-col>
+
+											<v-col v-if="!isInstallmentPlan || isFirstInstallment" cols="12" md="6">
+												<v-btn @click="executeEdition(statementItem, 'createObjective')" variant="tonal" small block>Export and Create Movement</v-btn>
+											</v-col>
+											<v-col v-if="isInstallmentPlan && !isFirstInstallment" cols="12" md="6">
+												<v-btn @click="executeEdition(statementItem, 'addInstallment')" variant="tonal" small block>Export and Add Installment</v-btn>
+											</v-col>
+											<v-col cols="12" md="6">
+												<v-btn @click="executeEdition(statementItem, '')" variant="tonal" small block>Export without Create Movement</v-btn>
+											</v-col>
+										</v-row>
 									</v-card-text>
 								</v-expand-transition>
 							</span>
@@ -148,14 +190,13 @@ import message from "../../../components/mixins/message.js";
 
 import { currency, traceAccount, toBrasilianDate } from '@/utils/filters.js';
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfOutputText from "@/components/df-output/OutputText.vue";
 import DfAutocompleteAccount from "@/components/df-autocomplete/AutocompleteAccount.vue";
 
 export default {
 	name: "StatementForm",
 
-	components: { DfGrid, DfOutputText, DfAutocompleteAccount },
+	components: { DfOutputText, DfAutocompleteAccount },
 
 	mixins: [ message ],
 
