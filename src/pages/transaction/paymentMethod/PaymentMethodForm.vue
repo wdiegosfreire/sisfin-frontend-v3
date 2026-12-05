@@ -9,15 +9,17 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="paymentMethod.identity" >
-					<v-text-field label="Identity" readonly v-model="paymentMethod.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Name" v-model="paymentMethod.name" autofocus />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Acronym" v-model="paymentMethod.acronym" maxlength="3" />
-				</df-grid>
+				<v-row dense>
+					<v-col v-if="paymentMethod.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="paymentMethod.identity" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Name" v-model="paymentMethod.name" autofocus />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Acronym" v-model="paymentMethod.acronym" maxlength="3" />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -34,12 +36,8 @@
 <script lang="js">
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
-
 export default {
 	name: "PaymentMethodForm",
-
-	components: { DfGrid },
 
 	props: {
 		formData: {
