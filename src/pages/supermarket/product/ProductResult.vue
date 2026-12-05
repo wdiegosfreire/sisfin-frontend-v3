@@ -4,7 +4,6 @@
 		:items="collection"
 		:search="search"
 		:items-per-page="10"
-		:items-per-page-options="itemsPerPageOptions"
 		item-value="identity"
 		show-expand
 		density="comfortable"
@@ -61,6 +60,12 @@
 					<v-list-item @click="$emit('executeExclusion', item)" title="Delete" append-icon="mdi-trash-can-outline" />
 				</v-list>
 			</v-menu>
+		</template>
+
+		<template v-slot:bottom>
+			<v-footer app class="pa-0">
+				<v-data-table-footer :items-per-page-options="itemsPerPageOptions" class="w-100" />
+			</v-footer>
 		</template>
 	</v-data-table>
 </template>
