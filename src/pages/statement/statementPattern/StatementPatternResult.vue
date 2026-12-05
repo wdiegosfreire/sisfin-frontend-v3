@@ -62,6 +62,7 @@ export default {
 			],
 			itemsPerPageOptions: [
 				{ value: 10, title: "10" },
+				{ value: 15, title: "15" },
 				{ value: 50, title: "50" },
 				{ value: 100, title: "100" },
 				{ value: -1, title: "All" }
