@@ -32,7 +32,7 @@ O `df-grid` tem `grid-row-gap: 8px` apenas **dentro** de um mesmo grid. Entre um
 - [x] `src/pages/supermarket/productProperty/ProductPropertyForm.vue`
 - [x] `src/pages/transaction/account/AccountForm.vue`
 - [x] `src/pages/transaction/location/LocationForm.vue`
-- [ ] `src/pages/transaction/objective/ObjectiveForm.vue`
+- [x] `src/pages/transaction/objective/ObjectiveForm.vue`
 - [x] `src/pages/transaction/paymentMethod/PaymentMethodForm.vue`
 
 ### Filtros e resultados

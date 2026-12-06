@@ -19,25 +19,45 @@
 
 				<v-tabs-window v-model="tab">
 					<v-tabs-window-item value="tabObj">
-						<v-text-field v-if="objective.identity" label="Identity" readonly v-model="objective.identity" />
-						<v-text-field label="Description" v-model="objective.description" :readonly="isIdentityPresent" />
-						<v-autocomplete label="Location" v-model="objective.location" item-title="name" item-value="identity" :items="locationListCombo" return-object clearable />
+						<v-row dense>
+							<v-col v-if="objective.identity" cols="12">
+								<v-text-field label="Identity" readonly v-model="objective.identity" />
+							</v-col>
+							<v-col cols="12" md="8">
+								<v-text-field label="Description" v-model="objective.description" :readonly="isIdentityPresent" />
+							</v-col>
+							<v-col cols="12" md="4">
+								<v-autocomplete label="Location" v-model="objective.location" item-title="name" item-value="identity" :items="locationListCombo" return-object clearable />
+							</v-col>
+						</v-row>
 					</v-tabs-window-item>
 
 					<v-tabs-window-item value="tabObm">
-						<df-grid column="frac-15">
-							<v-text-field v-model.number="objectiveMovementForm.installment" label="Installment" readonly />
-							<v-autocomplete v-model="objectiveMovementForm.paymentMethod" label="Payment Method" :item-title="tracePaymentMethod" item-value="identity" :items="paymentMethodListCombo" return-object clearable />
-						</df-grid>
-						<df-grid>
-							<v-autocomplete label="Source" v-model="objectiveMovementForm.accountSource" :item-title="traceAccountWithLevel" item-value="identity" :items="accountListComboSource" return-object @change="validateSelectedSource()" clearable />
-						</df-grid>
-						<df-grid column="auto-sm">
-							<df-input-date v-model="objectiveMovementForm.dueDate" label="Due Date" />
-							<df-input-date v-model="objectiveMovementForm.paymentDate" label="Payment Date" />
-							<df-input-money v-model="objectiveMovementForm.value" label="Value" />
-							<v-btn @click="addNewMovement()">Add</v-btn>
-						</df-grid>
+						<v-row dense class="mb-1">
+							<v-col cols="3" md="2">
+								<v-text-field v-model.number="objectiveMovementForm.installment" label="Installment" readonly />
+							</v-col>
+							<v-col cols="9" md="10">
+								<v-autocomplete v-model="objectiveMovementForm.paymentMethod" label="Payment Method" :item-title="tracePaymentMethod" item-value="identity" :items="paymentMethodListCombo" return-object clearable />
+							</v-col>
+
+							<v-col cols="12">
+								<v-autocomplete label="Source" v-model="objectiveMovementForm.accountSource" :item-title="traceAccountWithLevel" item-value="identity" :items="accountListComboSource" return-object @change="validateSelectedSource()" clearable />
+							</v-col>
+
+							<v-col cols="6" md="4">
+								<df-input-date v-model="objectiveMovementForm.dueDate" label="Due Date" />
+							</v-col>
+							<v-col cols="6" md="4">
+								<df-input-date v-model="objectiveMovementForm.paymentDate" label="Payment Date" />
+							</v-col>
+							<v-col cols="12" md="3">
+								<df-input-money v-model="objectiveMovementForm.value" label="Value" />
+							</v-col>
+							<v-col cols="12" md="1">
+								<v-btn @click="addNewMovement()" height="56" block>Add</v-btn>
+							</v-col>
+						</v-row>
 
 						<objective-movement-result
 							enable-delete
@@ -47,25 +67,39 @@
 					</v-tabs-window-item>
 
 					<v-tabs-window-item value="tabObi">
-						<df-grid column="frac-15">
-							<v-text-field label="Sequential" v-model="objectiveItemForm.sequential" tabindex="-1" readonly />
-							<v-text-field label="Description" v-model="objectiveItemForm.description" append-icon="mdi-map-marker" @click:append="copyDescriptionFromObjective()" />
-						</df-grid>
-						<df-grid column="auto-sm">
-							<v-autocomplete label="Target" v-model="objectiveItemForm.accountTarget" :item-title="traceAccountWithLevel" item-value="identity" :items="accountListComboTarget" return-object @change="validateSelectedTarget()" clearable />
-						</df-grid>
-						<df-grid column="auto-sm">
-							<df-input-money v-model="objectiveItemForm.amount" label="Amount" @blur="calculateItemTotalValue()" precision="3" clearable />
-							<df-input-money v-model="objectiveItemForm.unitaryValue" label="Unitary Value" @blur="calculateItemTotalValue()" clearable />
-							<df-input-money v-model="objectiveItemForm.totalValue" label="Total" readonly tabindex="-1" />
-							<v-btn @click="addNewItem()">Add</v-btn>
-						</df-grid>
+						<v-row dense class="mb-1">
+							<v-col cols="3" md="2">
+								<v-text-field label="Sequential" v-model="objectiveItemForm.sequential" tabindex="-1" readonly />
+							</v-col>
+							<v-col cols="9" md="10">
+								<v-text-field label="Description" v-model="objectiveItemForm.description" append-icon="mdi-map-marker" @click:append="copyDescriptionFromObjective()" />
+							</v-col>
 
-						<v-file-input label="Tax Coupom (select to import items)" v-model="objective.props.taxCouponFile" accept=".json,application/json" prepend-icon="" show-size clearable>
-							<template #append>
-								<v-icon @click="importTaxCoupon()" title="Click to process the selected file">mdi-import</v-icon>
-							</template>
-						</v-file-input>
+							<v-col cols="12">
+								<v-autocomplete label="Target" v-model="objectiveItemForm.accountTarget" :item-title="traceAccountWithLevel" item-value="identity" :items="accountListComboTarget" return-object @change="validateSelectedTarget()" clearable />
+							</v-col>
+
+							<v-col cols="6" md="4">
+								<df-input-money v-model="objectiveItemForm.amount" label="Amount" @blur="calculateItemTotalValue()" precision="3" clearable />
+							</v-col>
+							<v-col cols="6" md="4">
+								<df-input-money v-model="objectiveItemForm.unitaryValue" label="Unitary Value" @blur="calculateItemTotalValue()" clearable />
+							</v-col>
+							<v-col cols="12" md="3">
+								<df-input-money v-model="objectiveItemForm.totalValue" label="Total" readonly tabindex="-1" />
+							</v-col>
+							<v-col cols="12" md="1">
+								<v-btn @click="addNewItem()" height="56" block>Add</v-btn>
+							</v-col>
+
+							<v-col cols="12">
+								<v-file-input label="Tax Coupom (select to import items)" v-model="objective.props.taxCouponFile" accept=".json,application/json" prepend-icon="" show-size clearable>
+									<template #append>
+										<v-icon @click="importTaxCoupon()" title="Click to process the selected file">mdi-import</v-icon>
+									</template>
+								</v-file-input>
+							</v-col>
+						</v-row>
 
 						<objective-item-result
 							enable-delete
@@ -106,7 +140,6 @@
 import { useAppStore } from '@/stores/app';
 
 //Components
-import DfGrid from "@/components/grid/Grid.vue";
 import DfInputDate from "@/components/df-input/InputDate.vue";
 import DfInputMoney from "@/components/df-input/InputMoney.vue";
 
@@ -123,7 +156,7 @@ import { calculateItemTotalValue as calculateTaxCouponItemTotalValue, calculateM
 export default {
 	name: "ObjectiveForm",
 
-	components: { DfGrid, DfInputDate, DfInputMoney, ObjectiveItemResult, ObjectiveMovementResult },
+	components: { DfInputDate, DfInputMoney, ObjectiveItemResult, ObjectiveMovementResult },
 
 	mixins: [ format, message ],
 
