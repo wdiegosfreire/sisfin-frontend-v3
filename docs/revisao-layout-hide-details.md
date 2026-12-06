@@ -37,9 +37,32 @@ O `df-grid` tem `grid-row-gap: 8px` apenas **dentro** de um mesmo grid. Entre um
 
 ### Filtros e resultados
 
-- [ ] `src/pages/transaction/objective/Objective.vue` — filtros Source Account / Location / Description
+- [x] `src/pages/transaction/objective/Objective.vue` — filtros Source Account / Location / Description
 - [ ] `src/pages/transaction/objective/ObjectiveResult.vue`
 - [ ] `src/pages/transaction/summary/Summary.vue` — Period Range e blocos dentro dos cards
+
+### Outros arquivos que ainda usam `df-grid`
+
+Não estavam na análise original; migrar para concluir a remoção do `df-grid`.
+
+- [ ] `src/components/df-input/InputPeriod.vue`
+- [ ] `src/pages/statement/statement/StatementResult.vue`
+- [ ] `src/pages/supermarket/productCompany/ProductCompanyTaxCouponForm.vue`
+- [ ] `src/pages/supermarket/Supermarket.vue`
+- [ ] `src/pages/vehicle/Vehicle.vue`
+- [ ] `src/pages/wishList/WishList.vue`
+
+Quando nenhum arquivo usar mais `df-grid`, avaliar a remoção de `src/components/grid/Grid.vue`.
+
+### Padrão adotado na migração
+
+- Um único `<v-row dense>` por bloco de campos, cada campo em um `<v-col>`.
+- Largura: `cols="12"` (linha inteira); campos lado a lado em telas maiores com `cols="12" md="6"` (2 por linha), `md="4"` (3) ou `md="3"` (4). Pares que devem ficar sempre lado a lado: `cols="6"`.
+- Equivalências do `df-grid`: `auto-*` → colunas por breakpoint (`md`); `fixed-2` → `cols="6"`; `frac-15` (20/80) → `cols="3" md="2"` + `cols="9" md="10"`.
+- Campos condicionais agrupados com `<template v-if>` (nunca `<span>`/`<div>` entre `v-row` e `v-col`).
+- Botões que ocupavam uma célula do `df-grid`: `block` (e `height="56"` quando alinhados a campos).
+- Conteúdo logo abaixo de um `v-row dense` (botões, tabelas): `class="mb-1"` no `v-row` para manter 8px.
+- Remover o import e o registro de `DfGrid` do componente; marcar o item neste checklist.
 
 ---
 

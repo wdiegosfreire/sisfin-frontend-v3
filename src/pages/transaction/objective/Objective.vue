@@ -9,23 +9,29 @@
 	</v-app-bar>
 
 	<df-period :month="month" :year="year" @periodChange="periodChange" :allowPartialSearch="false"></df-period>
-	<span v-if="showSearchField">
-		<df-grid>
-			<v-autocomplete v-model="filter.accountSource" label="Source Account" :item-title="traceAccount" item-value="identity" :items="accountListBalanceCombo" clearable return-object />
-			<v-autocomplete v-model="filter.location" label="Location" item-title="name" item-value="identity" :items="locationListCombo" clearable return-object />
-		</df-grid>
-		<df-grid>
-			<v-text-field label="Description" v-model="filter.description" clearable />
-			<df-grid column="fixed-2">
+	<template v-if="showSearchField">
+		<v-row dense class="mb-1">
+			<v-col cols="12" md="6">
+				<v-autocomplete v-model="filter.accountSource" label="Source Account" :item-title="traceAccount" item-value="identity" :items="accountListBalanceCombo" clearable return-object />
+			</v-col>
+			<v-col cols="12" md="6">
+				<v-autocomplete v-model="filter.location" label="Location" item-title="name" item-value="identity" :items="locationListCombo" clearable return-object />
+			</v-col>
+			<v-col cols="12" md="6">
+				<v-text-field label="Description" v-model="filter.description" clearable />
+			</v-col>
+			<v-col cols="6" md="3">
 				<df-input-money label="Value Start" v-model.number="filter.valueStart" clearable />
+			</v-col>
+			<v-col cols="6" md="3">
 				<df-input-money label="Value End" v-model.number="filter.valueEnd" clearable />
-			</df-grid>
-		</df-grid>
+			</v-col>
+		</v-row>
 		<div class="mb-5 text-left">
 			<v-btn width="150" @click="accessModule" class="mr-2">Filter</v-btn>
 			<v-btn width="150" @click="clearFilters">Clear</v-btn>
 		</div>
-	</span>
+	</template>
 
 	<objective-result
 		:collection="appStore.globalResult"
@@ -52,7 +58,6 @@ import objectiveService from "@/pages/transaction/objective/objectiveService.js"
 import ObjectiveResult from "@/pages/transaction/objective/ObjectiveResult.vue";
 import ObjectiveForm from "@/pages/transaction/objective/ObjectiveForm";
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfPeriod from "@/components/df-period/Period.vue";
 import DfInputMoney from "@/components/df-input/InputMoney.vue";
 
@@ -63,7 +68,7 @@ import { traceAccount } from '@/utils/filters.js';
 export default {
 	name: "Objective",
 
-	components: { ObjectiveResult, ObjectiveForm, DfGrid, DfPeriod, DfInputMoney },
+	components: { ObjectiveResult, ObjectiveForm, DfPeriod, DfInputMoney },
 
 	mixins: [ objectiveService, message ],
 
