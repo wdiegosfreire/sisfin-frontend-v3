@@ -177,6 +177,11 @@ export default {
 	},
 
 	created() {
+		// "props" only exists when the backend sends it; the tax coupon file input binds to objective.props.taxCouponFile.
+		if (!this.objective.props) {
+			this.objective.props = {};
+		}
+
 		this.detectItemsCalculationMode();
 	},
 
