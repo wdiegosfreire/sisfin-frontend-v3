@@ -9,16 +9,20 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="measurementUnit.identity">
-					<v-text-field label="Identity" readonly v-model="measurementUnit.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Name" v-model="measurementUnit.name" autofocus />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Acronym" v-model="measurementUnit.acronym" />
-					<v-text-field label="Divider" v-model="measurementUnit.divider" type="number" min="1" step="1" />
-				</df-grid>
+				<v-row dense>
+					<v-col v-if="measurementUnit.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="measurementUnit.identity" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Name" v-model="measurementUnit.name" autofocus />
+					</v-col>
+					<v-col cols="6">
+						<v-text-field label="Acronym" v-model="measurementUnit.acronym" />
+					</v-col>
+					<v-col cols="6">
+						<v-text-field label="Divider" v-model="measurementUnit.divider" type="number" min="1" step="1" />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -35,14 +39,10 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "../../../components/grid/Grid.vue";
-
 import message from "../../../components/mixins/message.js";
 
 export default {
 	name: "MeasurementUnitForm",
-
-	components: { DfGrid },
 
 	mixins: [ message],
 

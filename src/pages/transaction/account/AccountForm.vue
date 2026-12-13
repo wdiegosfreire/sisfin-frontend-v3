@@ -9,34 +9,52 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<span v-if="account.identity" >
-					<df-grid>
-						<v-text-field label="Identity" readonly v-model="account.identity" />
-					</df-grid>
-					<df-grid>
-						<v-text-field v-if="account.level.length == 6" label="First Level Account" v-model="account.accountParent.name" readonly />
-						<v-text-field v-if="account.level.length == 9" label="First Level Account" v-model="account.accountParent.accountParent.name" readonly />
-						<v-text-field v-if="account.level.length == 9" label="Second Level Account" v-model="account.accountParent.name" readonly />
-					</df-grid>
-				</span>
-				<span v-else>
-					<df-grid>
-						<v-autocomplete v-model="accountComboLevelOneSelected" item-title="name" item-value="identity" @update:modelValue="$emit('accessRegistration', accountComboLevelOneSelected); updateParentAccount(accountComboLevelOneSelected);" return-object label="First Level Account" :items="accountListComboLevelOne" autofocus />
-						<v-autocomplete v-model="accountComboLevelTwoSelected" item-title="name" item-value="identity" @update:modelValue="updateParentAccount(accountComboLevelTwoSelected)" return-object label="Second Level Account" :items="accountListComboLevelTwo" />
-					</df-grid>
-				</span>
+				<v-row dense>
+					<template v-if="account.identity">
+						<v-col cols="12">
+							<v-text-field label="Identity" readonly v-model="account.identity" />
+						</v-col>
 
-				<v-text-field label="Name" v-model="account.name" />
-				<v-text-field label="Notes" v-model="account.note" />
+						<v-col v-if="account.level.length == 6" cols="12">
+							<v-text-field label="First Level Account" v-model="account.accountParent.name" readonly />
+						</v-col>
 
-				<v-autocomplete v-model="account.icon" item-title="name" item-value="name" label="Icon" :items="iconList">
-					<template v-slot:item="{ props, item }">
-						<v-list-item v-bind="props" :title="item.raw.description" :prepend-icon="item.raw.name" />
+						<template v-if="account.level.length == 9">
+							<v-col cols="12" md="6">
+								<v-text-field label="First Level Account" v-model="account.accountParent.accountParent.name" readonly />
+							</v-col>
+							<v-col cols="12" md="6">
+								<v-text-field label="Second Level Account" v-model="account.accountParent.name" readonly />
+							</v-col>
+						</template>
 					</template>
-					<template #selection="{ props, item }">
-						<v-list-item v-bind="props" :title="item.raw.description" :prepend-icon="item.raw.name" class="pa-0" />
+
+					<template v-else>
+						<v-col cols="12" md="6">
+							<v-autocomplete v-model="accountComboLevelOneSelected" item-title="name" item-value="identity" @update:modelValue="$emit('accessRegistration', accountComboLevelOneSelected); updateParentAccount(accountComboLevelOneSelected);" return-object label="First Level Account" :items="accountListComboLevelOne" autofocus />
+						</v-col>
+						<v-col cols="12" md="6">
+							<v-autocomplete v-model="accountComboLevelTwoSelected" item-title="name" item-value="identity" @update:modelValue="updateParentAccount(accountComboLevelTwoSelected)" return-object label="Second Level Account" :items="accountListComboLevelTwo" />
+						</v-col>
 					</template>
-				</v-autocomplete>
+
+					<v-col cols="12">
+						<v-text-field label="Name" v-model="account.name" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Notes" v-model="account.note" />
+					</v-col>
+					<v-col cols="12">
+						<v-autocomplete v-model="account.icon" item-title="name" item-value="name" label="Icon" :items="iconList">
+							<template v-slot:item="{ props, item }">
+								<v-list-item v-bind="props" :title="item.raw.description" :prepend-icon="item.raw.name" />
+							</template>
+							<template #selection="{ props, item }">
+								<v-list-item v-bind="props" :title="item.raw.description" :prepend-icon="item.raw.name" class="pa-0" />
+							</template>
+						</v-autocomplete>
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -53,14 +71,10 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
-
 import message from "@/components/mixins/message.js";
 
 export default {
 	name: "AccountForm",
-
-	components: { DfGrid },
 
 	mixins: [ message ],
 

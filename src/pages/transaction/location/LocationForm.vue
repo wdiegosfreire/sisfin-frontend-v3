@@ -9,15 +9,17 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="location.identity">
-					<v-text-field label="Identity" readonly v-model="location.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Name" v-model="location.name" autofocus />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Note" v-model="location.note" />
-				</df-grid>
+				<v-row dense>
+					<v-col v-if="location.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="location.identity" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Name" v-model="location.name" autofocus />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Note" v-model="location.note" />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -34,14 +36,10 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
-
 import message from "@/components/mixins/message.js";
 
 export default {
 	name: "LocationForm",
-
-	components: { DfGrid },
 
 	mixins: [ message],
 
