@@ -4,7 +4,6 @@
 		:items="collection"
 		:search="search"
 		:items-per-page="10"
-		:items-per-page-options="itemsPerPageOptions"
 		item-value="identity"
 		show-expand
 		density="comfortable"
@@ -12,7 +11,7 @@
 		hover
 	>
 		<template v-slot:top>
-			<v-text-field v-model="search" label="Filter" prepend-inner-icon="mdi-magnify" variant="outlined" density="compact" hide-details clearable class="mb-4" />
+			<v-text-field v-model="search" label="Filter" prepend-inner-icon="mdi-magnify" variant="outlined" density="compact" clearable class="mb-4" />
 		</template>
 
 		<template v-slot:[`item.identity`]="{ item }">
@@ -62,6 +61,12 @@
 				</v-list>
 			</v-menu>
 		</template>
+
+		<template v-slot:bottom>
+			<v-footer app class="pa-0">
+				<v-data-table-footer :items-per-page-options="itemsPerPageOptions" class="w-100" />
+			</v-footer>
+		</template>
 	</v-data-table>
 </template>
 
@@ -105,6 +110,7 @@ export default {
 			],
 			itemsPerPageOptions: [
 				{ value: 10, title: "10" },
+				{ value: 15, title: "15" },
 				{ value: 50, title: "50" },
 				{ value: 100, title: "100" },
 				{ value: -1, title: "All" }

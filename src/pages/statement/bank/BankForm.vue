@@ -9,12 +9,14 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid v-if="bank.identity" >
-					<v-text-field label="Identity" readonly v-model="bank.identity" />
-				</df-grid>
-				<df-grid>
-					<v-text-field label="Name" v-model="bank.name" autofocus />
-				</df-grid>
+				<v-row dense>
+					<v-col v-if="bank.identity" cols="12">
+						<v-text-field label="Identity" readonly v-model="bank.identity" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Name" v-model="bank.name" autofocus />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -31,12 +33,8 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
-
 export default {
 	name: "BankForm",
-
-	components: { DfGrid },
 
 	props: {
 		formData: {

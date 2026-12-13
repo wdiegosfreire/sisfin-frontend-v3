@@ -22,6 +22,9 @@ export default createVuetify({
 	},
 
 	defaults: {
+		global: {
+			hideDetails: true
+		},
 		VAppBar: {
 			color: "primary",
 			density: "compact"
