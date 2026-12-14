@@ -22,12 +22,20 @@
 				<v-divider />
 
 				<v-card-text>
-					<df-grid column="auto-sm">
-						<df-output-text class="text-left" label="Identity">{{ statement.identity }}</df-output-text>
-						<df-output-text class="text-left" label="Opening Balance">{{ currency(statement.openingBalance) }}</df-output-text>
-						<df-output-text class="text-left" label="Closing Balance">{{ currency(statement.closingBalance) }}</df-output-text>
-						<df-output-text class="text-left bold" label="Status" :color="statement.isClosed ? 'green' : 'red'">{{ statement.isClosed ? "Closed" : "Opened" }}</df-output-text>
-					</df-grid>
+					<v-row dense>
+						<v-col cols="6" md="3">
+							<df-output-text class="text-left" label="Identity">{{ statement.identity }}</df-output-text>
+						</v-col>
+						<v-col cols="6" md="3">
+							<df-output-text class="text-left" label="Opening Balance">{{ currency(statement.openingBalance) }}</df-output-text>
+						</v-col>
+						<v-col cols="6" md="3">
+							<df-output-text class="text-left" label="Closing Balance">{{ currency(statement.closingBalance) }}</df-output-text>
+						</v-col>
+						<v-col cols="6" md="3">
+							<df-output-text class="text-left bold" label="Status" :color="statement.isClosed ? 'green' : 'red'">{{ statement.isClosed ? "Closed" : "Opened" }}</df-output-text>
+						</v-col>
+					</v-row>
 				</v-card-text>
 			</v-card>
 		</span>
@@ -37,7 +45,6 @@
 <script>
 import DfResultLayout from "@/components/df-layout/ResultLayout.vue";
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfOutputText from "@/components/df-output/OutputText.vue";
 
 import { currency } from '@/utils/filters.js';
@@ -45,7 +52,7 @@ import { currency } from '@/utils/filters.js';
 export default {
 	name: "StatementResult",
 
-	components: { DfResultLayout, DfGrid, DfOutputText },
+	components: { DfResultLayout, DfOutputText },
 
 	props: {
 		collection: {
