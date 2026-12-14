@@ -95,15 +95,15 @@ O espaço removido ficava entre os campos e/ou entre o último campo e os botõe
 
 ## 5. Casos específicos
 
-- [ ] `src/pages/transaction/objective/ObjectiveForm.vue` — `v-file-input` do cupom fiscal (`show-size` + ícone de importar no `append`): conferir alinhamento do ícone
-- [ ] `src/pages/statement/statement/StatementForm.vue` — `v-radio-group` que envolve a tabela de parcelas: a tabela termina mais perto do conteúdo seguinte
-- [ ] Componentes `df-*` que usam campos do Vuetify internamente — herdam o comportamento em todas as telas onde são usados:
-  - [ ] `src/components/df-input/InputDate.vue`
-  - [ ] `src/components/df-input/InputFilter.vue`
-  - [ ] `src/components/df-input/InputMask.vue`
-  - [ ] `src/components/df-input/InputMoney.vue`
+- [x] `src/pages/transaction/objective/ObjectiveForm.vue` — `v-file-input` do cupom fiscal (`show-size` + ícone de importar no `append`): conferir alinhamento do ícone (sem alteração: o `append` fica na linha do campo, não na área de mensagens; o `show-size` mostra o tamanho junto ao nome do arquivo, dentro do campo)
+- [x] `src/pages/statement/statement/StatementForm.vue` — `v-radio-group` que envolve a tabela de parcelas: a tabela termina mais perto do conteúdo seguinte (sem alteração: a tabela fica dentro de um `v-card-text`, cujo padding de 16px mantém a separação)
+- [x] Componentes `df-*` que usam campos do Vuetify internamente — herdam o comportamento em todas as telas onde são usados (sem alteração: cada componente tem um único campo e todos os usos estão dentro de `v-col`):
+  - [x] `src/components/df-input/InputDate.vue`
+  - [x] `src/components/df-input/InputFilter.vue`
+  - [x] `src/components/df-input/InputMask.vue`
+  - [x] `src/components/df-input/InputMoney.vue`
   - [x] `src/components/df-input/InputPeriod.vue` — removido (componente não utilizado)
-  - [ ] `src/components/df-autocomplete/AutocompleteAccount.vue`
+  - [x] `src/components/df-autocomplete/AutocompleteAccount.vue`
 
 ---
 
