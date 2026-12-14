@@ -71,9 +71,9 @@ Não estavam na análise original; migrar para concluir a remoção do `df-grid`
 
 O espaço entre linhas caiu de ~30px (8px do grid + 22px da área de mensagens) para 8px. Os campos não ficam colados; conferir se o resultado está de acordo.
 
-- [ ] `src/pages/supermarket/company/CompanyForm.vue` — conferir também o alinhamento do switch "Inactive" com o campo "Fantasy Name"
-- [ ] `src/pages/supermarket/productCompany/ProductCompanyForm.vue` — linha de campos acima da tabela de produtos
-- [ ] `src/pages/supermarket/product/ProductForm.vue` — trecho em `v-row` e alinhamento dos switches "Favorite", "Show Info" e "Show Label"
+- [x] `src/pages/supermarket/company/CompanyForm.vue` — conferir também o alinhamento do switch "Inactive" com o campo "Fantasy Name"
+- [x] `src/pages/supermarket/productCompany/ProductCompanyForm.vue` — linha de campos acima da tabela de produtos (adicionado `mb-1` no `v-row`: os campos encostavam no "Filter products")
+- [x] `src/pages/supermarket/product/ProductForm.vue` — trecho em `v-row` e alinhamento dos switches "Favorite", "Show Info" e "Show Label"
 
 ---
 
