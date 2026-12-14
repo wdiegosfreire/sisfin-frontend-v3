@@ -26,18 +26,32 @@
 					<v-divider />
 
 					<v-card-text>
-						<df-grid spaced>
-							<df-output-text class="text-left" label="Source">{{ traceAccount(objectiveMovement.accountSource) }}</df-output-text>
-						</df-grid>
-						<df-grid spaced column="auto-sm">
-							<df-output-text class="text-left" label="Identity">{{ objectiveMovement.identity }}</df-output-text>
-							<df-output-text class="text-left" label="Registration Date">{{ toBrasilianDate(objectiveMovement.registrationDate) }}</df-output-text>
-							<df-output-text class="text-left" label="Due Date">{{ toBrasilianDate(objectiveMovement.dueDate) }}</df-output-text>
-							<df-output-text class="text-left" label="Payment Date">{{ toBrasilianDate(objectiveMovement.paymentDate) }}</df-output-text>
-							<df-output-text class="text-left" label="Installment">{{ objectiveMovement.installment }} (of {{ objective.installmentAmount }})</df-output-text>
-							<df-output-text class="text-left" label="Payment Method">{{ objectiveMovement.paymentMethod ? objectiveMovement.paymentMethod.name : "" }}</df-output-text>
-							<df-output-text class="text-left" label="Location">{{ objective.location ? objective.location.name : "" }}</df-output-text>
-						</df-grid>
+						<v-row dense class="mb-1">
+							<v-col cols="12">
+								<df-output-text class="text-left" label="Source">{{ traceAccount(objectiveMovement.accountSource) }}</df-output-text>
+							</v-col>
+							<v-col cols="6" sm="4" md="3" lg>
+								<df-output-text class="text-left" label="Identity">{{ objectiveMovement.identity }}</df-output-text>
+							</v-col>
+							<v-col cols="6" sm="4" md="3" lg>
+								<df-output-text class="text-left" label="Registration Date">{{ toBrasilianDate(objectiveMovement.registrationDate) }}</df-output-text>
+							</v-col>
+							<v-col cols="6" sm="4" md="3" lg>
+								<df-output-text class="text-left" label="Due Date">{{ toBrasilianDate(objectiveMovement.dueDate) }}</df-output-text>
+							</v-col>
+							<v-col cols="6" sm="4" md="3" lg>
+								<df-output-text class="text-left" label="Payment Date">{{ toBrasilianDate(objectiveMovement.paymentDate) }}</df-output-text>
+							</v-col>
+							<v-col cols="6" sm="4" md="3" lg>
+								<df-output-text class="text-left" label="Installment">{{ objectiveMovement.installment }} (of {{ objective.installmentAmount }})</df-output-text>
+							</v-col>
+							<v-col cols="6" sm="4" md="3" lg>
+								<df-output-text class="text-left" label="Payment Method">{{ objectiveMovement.paymentMethod ? objectiveMovement.paymentMethod.name : "" }}</df-output-text>
+							</v-col>
+							<v-col cols="6" sm="4" md="3" lg>
+								<df-output-text class="text-left" label="Location">{{ objective.location ? objective.location.name : "" }}</df-output-text>
+							</v-col>
+						</v-row>
 
 						<v-expansion-panels variant="accordion" multiple>
 							<v-expansion-panel title="Movements">
@@ -61,7 +75,6 @@
 <script lang="js">
 import DfResultLayout from "@/components/df-layout/ResultLayout.vue";
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfOutputText from "@/components/df-output/OutputText.vue";
 
 import ObjectiveItemResult from "@/pages/transaction/objective/ObjectiveItemResult.vue";
@@ -73,7 +86,7 @@ import { calculateMovementsTotal } from '@/utils/calculation.js';
 export default {
 	name: "ObjectiveResult",
 
-	components: { DfResultLayout, DfGrid, DfOutputText, ObjectiveItemResult, ObjectiveMovementResult },
+	components: { DfResultLayout, DfOutputText, ObjectiveItemResult, ObjectiveMovementResult },
 
 	props: {
 		collection: {

@@ -23,8 +23,14 @@
 
 		<v-list density="compact">
 			<v-list-item>
-				<v-autocomplete v-model="themeSelected" label="Theme" :items="themeList" item-title="name" item-value="value" @update:modelValue="themeChange();" />
-				<v-autocomplete v-model="themeDark" label="Dark Theme" :items="decisionList" item-title="label" item-value="value" @update:modelValue="themeChange();" />
+				<v-row dense>
+					<v-col cols="12">
+						<v-autocomplete v-model="themeSelected" label="Theme" :items="themeList" item-title="name" item-value="value" @update:modelValue="themeChange();" />
+					</v-col>
+					<v-col cols="12">
+						<v-autocomplete v-model="themeDark" label="Dark Theme" :items="decisionList" item-title="label" item-value="value" @update:modelValue="themeChange();" />
+					</v-col>
+				</v-row>
 			</v-list-item>
 
 			<v-list-group value="finances">

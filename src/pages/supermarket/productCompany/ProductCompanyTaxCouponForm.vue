@@ -6,9 +6,11 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<df-grid>
-					<v-file-input v-model="taxCoupon.taxCouponFile" label="Tax Coupon File (json)" accept=".json,application/json" append-icon="mdi-file" prepend-icon="" />
-				</df-grid>
+				<v-row dense>
+					<v-col cols="12">
+						<v-file-input v-model="taxCoupon.taxCouponFile" label="Tax Coupon File (json)" accept=".json,application/json" append-icon="mdi-file" prepend-icon="" />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>
@@ -23,14 +25,10 @@
 <script>
 import { useAppStore } from '@/stores/app';
 
-import DfGrid from "@/components/grid/Grid.vue";
-
 import message from "@/components/mixins/message.js";
 
 export default {
 	name: "ProductCompanyTaxCouponForm",
-
-	components: { DfGrid },
 
 	mixins: [ message ],
 

@@ -72,7 +72,7 @@
 								<v-text-field label="Sequential" v-model="objectiveItemForm.sequential" tabindex="-1" readonly />
 							</v-col>
 							<v-col cols="9" md="10">
-								<v-text-field label="Description" v-model="objectiveItemForm.description" append-icon="mdi-map-marker" @click:append="copyDescriptionFromObjective()" />
+								<v-text-field label="Description" v-model="objectiveItemForm.description" append-inner-icon="mdi-map-marker" @click:append-inner="copyDescriptionFromObjective()" />
 							</v-col>
 
 							<v-col cols="12">
@@ -94,8 +94,8 @@
 
 							<v-col cols="12">
 								<v-file-input label="Tax Coupom (select to import items)" v-model="objective.props.taxCouponFile" accept=".json,application/json" prepend-icon="" show-size clearable>
-									<template #append>
-										<v-icon @click="importTaxCoupon()" title="Click to process the selected file">mdi-import</v-icon>
+									<template #append-inner>
+										<v-icon @click.stop="importTaxCoupon()" title="Click to process the selected file">mdi-import</v-icon>
 									</template>
 								</v-file-input>
 							</v-col>

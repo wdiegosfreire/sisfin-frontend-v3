@@ -7,52 +7,55 @@
 	</v-app-bar>
 
 	<df-period :month="month" :year="year" @periodChange="periodChange" :allowPartialSearch="false"></df-period>
-	<df-grid>
-		<v-autocomplete @update:modelValue="periodRangeUpdate" v-model="periodRange" label="Period Range" :items="periodRangeList" />
-	</df-grid>
+	<v-row dense class="mb-2">
+		<v-col cols="12">
+			<v-autocomplete @update:modelValue="periodRangeUpdate" v-model="periodRange" label="Period Range" :items="periodRangeList" />
+		</v-col>
+	</v-row>
 
 	<v-card class="mb-3">
 		<v-card-title>Incoming & Outcoming</v-card-title>
 		<v-card-text class="text-left">
-			<df-grid>
-				<v-autocomplete @update:modelValue="balanceAccountSelectedUpdate" v-model="balanceAccountSelected" label="Balance Account" item-value="identity" :item-title="traceAccount" :items="accountListBalanceCombo" return-object />
-			</df-grid>
-
-			<df-grid class="mb-3">
-				<v-card v-for="(label, index) in incomingOutcomingSummaryTableData.labels" :key="index" elevation="8">
-					<v-card-title class="text-h5">{{ label }}</v-card-title>
-					<v-table>
-						<tbody>
-							<tr v-for="data in incomingOutcomingSummaryTableData.datasets" :key="data.label">
-								<td class="pr-0" style="width: 1px;">{{ data.identifier }}.</td>
-								<td>{{ data.label }}</td>
-								<td class="text-right">{{ currency(data.data[index]) }}</td>
-								<td class="pl-0" style="width: 1px;"><v-icon :icon="data.icon" /></td>
-							</tr>
-						</tbody>
-					</v-table>
-				</v-card>
-			</df-grid>
+			<v-row dense class="mb-2">
+				<v-col cols="12">
+					<v-autocomplete @update:modelValue="balanceAccountSelectedUpdate" v-model="balanceAccountSelected" label="Balance Account" item-value="identity" :item-title="traceAccount" :items="accountListBalanceCombo" return-object />
+				</v-col>
+				<v-col v-for="(label, index) in incomingOutcomingSummaryTableData.labels" :key="index" cols="12" md="4" lg="2">
+					<v-card elevation="8" class="h-100">
+						<v-card-title class="text-h5">{{ label }}</v-card-title>
+						<v-table>
+							<tbody>
+								<tr v-for="data in incomingOutcomingSummaryTableData.datasets" :key="data.label">
+									<td class="pr-0" style="width: 1px;">{{ data.identifier }}.</td>
+									<td>{{ data.label }}</td>
+									<td class="text-right">{{ currency(data.data[index]) }}</td>
+									<td class="pl-0" style="width: 1px;"><v-icon :icon="data.icon" /></td>
+								</tr>
+							</tbody>
+						</v-table>
+					</v-card>
+				</v-col>
+			</v-row>
 		</v-card-text>
 	</v-card>
 
 	<v-card>
 		<v-card-title>Outcomming by Account</v-card-title>
 		<v-card-text class="text-left">
-			<df-grid>
-				<v-autocomplete @update:modelValue="outcomingAccountSelectedUpdate" v-model="outcomingAccountSelected" label="Outcoming Account" item-value="level" :item-title="traceAccount" :items="accountListOutcomingCombo" return-object />
-			</df-grid>
-
-			<df-grid class="mb-6">
-				<v-card v-for="(mapData, mapKey) in outcomingSummaryPieChart" :key="mapKey" elevation="8">
-					<v-card-title class="text-h5">{{ mapKey }}</v-card-title>
-					<pie-chart :chartData="mapData" />
-				</v-card>
-			</df-grid>
-
-			<df-grid>
-				<line-chart :chartData="outcomingSummaryLineChart" />
-			</df-grid>
+			<v-row dense class="mb-5">
+				<v-col cols="12">
+					<v-autocomplete @update:modelValue="outcomingAccountSelectedUpdate" v-model="outcomingAccountSelected" label="Outcoming Account" item-value="level" :item-title="traceAccount" :items="accountListOutcomingCombo" return-object />
+				</v-col>
+				<v-col v-for="(mapData, mapKey) in outcomingSummaryPieChart" :key="mapKey" cols="12" md="4" lg="2">
+					<v-card elevation="8" class="h-100">
+						<v-card-title class="text-h5">{{ mapKey }}</v-card-title>
+						<pie-chart :chartData="mapData" />
+					</v-card>
+				</v-col>
+				<v-col cols="12">
+					<line-chart :chartData="outcomingSummaryLineChart" />
+				</v-col>
+			</v-row>
 		</v-card-text>
 	</v-card>
 </template>
@@ -62,7 +65,6 @@ import { useAppStore } from '@/stores/app';
 
 import summaryService from "./summaryService.js";
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfPeriod from "@/components/df-period/Period.vue";
 
 import message from "@/components/mixins/message.js";
@@ -76,10 +78,8 @@ export default {
 	name: "Summary",
 
 	components: {
-		DfGrid, DfPeriod,
-		PieChart, LineChart
+		DfPeriod, PieChart, LineChart
 	},
-	// components: { DfGrid, PieChart, LineChart , DfPeriod, DfInputFilter },
 
 	mixins: [ summaryService, message ],
 

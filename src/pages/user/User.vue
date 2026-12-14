@@ -6,8 +6,14 @@
 			</v-img>
 
 			<v-card-text>
-				<v-text-field label="E-mail" v-model="user.email" append-inner-icon="mdi-mail" />
-				<v-text-field label="Password" v-model="password" :append-inner-icon="passwordVisible ? 'mdi-eye-off' : 'mdi-eye'" :type="passwordVisible ? 'text' : 'password'" @click:append-inner="passwordVisible = !passwordVisible" />
+				<v-row dense>
+					<v-col cols="12">
+						<v-text-field label="E-mail" v-model="user.email" append-inner-icon="mdi-mail" />
+					</v-col>
+					<v-col cols="12">
+						<v-text-field label="Password" v-model="password" :append-inner-icon="passwordVisible ? 'mdi-eye-off' : 'mdi-eye'" :type="passwordVisible ? 'text' : 'password'" @click:append-inner="passwordVisible = !passwordVisible" />
+					</v-col>
+				</v-row>
 			</v-card-text>
 
 			<v-card-actions>

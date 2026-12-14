@@ -6,7 +6,7 @@
 			</v-toolbar>
 
 			<v-card-text>
-				<v-row dense>
+				<v-row dense class="mb-2">
 					<v-col cols="12">
 						<v-text-field label="Identity" readonly :model-value="productCompany.identity" />
 					</v-col>
@@ -86,7 +86,7 @@ export default {
 		return {
 			productCompany: this.formData,
 			selectedProductIdentities: this.formData.product?.identity ? [this.formData.product.identity] : [],
-			productSearch: "",
+			productSearch: this.formData.codeEan || "",
 			productHeaders: [
 				{ title: "Identity", key: "identity", cellProps: { class: "df-identity" } },
 				{ title: "Product Details", key: "productDetails", align: "start", value: item => traceProductDetails(item) },
