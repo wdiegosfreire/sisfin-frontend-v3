@@ -46,7 +46,7 @@ O `df-grid` tem `grid-row-gap: 8px` apenas **dentro** de um mesmo grid. Entre um
 Não estavam na análise original; migrar para concluir a remoção do `df-grid`.
 
 - [x] `src/components/df-input/InputPeriod.vue` — removido (componente não utilizado)
-- [ ] `src/pages/statement/statement/Statement.vue` — filtros abaixo do período
+- [x] `src/pages/statement/statement/Statement.vue` — filtros abaixo do período
 - [ ] `src/pages/statement/statement/StatementResult.vue`
 - [ ] `src/pages/supermarket/productCompany/ProductCompanyTaxCouponForm.vue`
 - [ ] `src/pages/supermarket/Supermarket.vue`
