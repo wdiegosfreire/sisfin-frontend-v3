@@ -39,7 +39,7 @@ O `df-grid` tem `grid-row-gap: 8px` apenas **dentro** de um mesmo grid. Entre um
 
 - [x] `src/pages/transaction/objective/Objective.vue` — filtros Source Account / Location / Description
 - [x] `src/pages/transaction/objective/ObjectiveResult.vue`
-- [ ] `src/pages/transaction/summary/Summary.vue` — Period Range e blocos dentro dos cards
+- [x] `src/pages/transaction/summary/Summary.vue` — Period Range e blocos dentro dos cards
 
 ### Outros arquivos que ainda usam `df-grid`
 
