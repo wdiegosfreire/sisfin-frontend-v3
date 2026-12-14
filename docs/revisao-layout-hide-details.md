@@ -49,9 +49,9 @@ Não estavam na análise original; migrar para concluir a remoção do `df-grid`
 - [x] `src/pages/statement/statement/Statement.vue` — filtros abaixo do período
 - [x] `src/pages/statement/statement/StatementResult.vue`
 - [x] `src/pages/supermarket/productCompany/ProductCompanyTaxCouponForm.vue`
-- [ ] `src/pages/supermarket/Supermarket.vue`
-- [ ] `src/pages/vehicle/Vehicle.vue`
-- [ ] `src/pages/wishList/WishList.vue`
+- [x] `src/pages/supermarket/Supermarket.vue`
+- [x] `src/pages/vehicle/Vehicle.vue`
+- [x] `src/pages/wishList/WishList.vue`
 
 Quando nenhum arquivo usar mais `df-grid`, avaliar a remoção de `src/components/grid/Grid.vue`.
 

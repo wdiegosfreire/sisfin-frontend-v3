@@ -3,22 +3,29 @@
 		<v-card-title class="headline">Desejos</v-card-title>
 
 		<v-card-text>
-			<df-grid spaced>
-				<div style="border: solid 1px white;">Desejos</div>
-				<div style="border: solid 1px white;">Desejos</div>
-				<div style="border: solid 1px white;">Desejos</div>
-				<div style="border: solid 1px white;">Desejos</div>
-				<div style="border: solid 1px white;">Desejos</div>
-			</df-grid>
+			<v-row dense>
+				<v-col cols="12" sm="6" md="4">
+					<div style="border: solid 1px white;">Desejos</div>
+				</v-col>
+				<v-col cols="12" sm="6" md="4">
+					<div style="border: solid 1px white;">Desejos</div>
+				</v-col>
+				<v-col cols="12" sm="6" md="4">
+					<div style="border: solid 1px white;">Desejos</div>
+				</v-col>
+				<v-col cols="12" sm="6" md="4">
+					<div style="border: solid 1px white;">Desejos</div>
+				</v-col>
+				<v-col cols="12" sm="6" md="4">
+					<div style="border: solid 1px white;">Desejos</div>
+				</v-col>
+			</v-row>
 		</v-card-text>
 	</v-card>
 </template>
 
 <script>
-import DfGrid from "../../components/grid/Grid.vue";
-
 export default {
-	name: "WishList",
-	components: { DfGrid }
+	name: "WishList"
 }
 </script>
