@@ -89,7 +89,7 @@ O espaço removido ficava entre os campos e/ou entre o último campo e os botõe
 
 ## 4. Menu lateral
 
-- [ ] `src/pages/structure/StructureHeader.vue` — autocompletes "Theme" e "Dark Theme" empilhados em um `v-list-item`; **provavelmente colados**
+- [x] `src/pages/structure/StructureHeader.vue` — autocompletes "Theme" e "Dark Theme" empilhados em um `v-list-item`; **provavelmente colados** (campos colocados em `v-row dense` + `v-col`: 8px entre eles)
 
 ---
 
