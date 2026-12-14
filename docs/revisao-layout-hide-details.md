@@ -81,8 +81,8 @@ O espaço entre linhas caiu de ~30px (8px do grid + 22px da área de mensagens) 
 
 O espaço removido ficava entre os campos e/ou entre o último campo e os botões do card.
 
-- [ ] `src/pages/user/User.vue` — login: E-mail e Password em sequência, sem grid; **provavelmente colados**
-- [ ] `src/pages/supermarket/productCompany/ProductCompanyTaxCouponForm.vue` — `v-file-input` mais próximo dos botões Confirm/Clear/Close
+- [x] `src/pages/user/User.vue` — login: E-mail e Password em sequência, sem grid; **provavelmente colados** (campos colocados em `v-row dense` + `v-col`: 8px entre eles)
+- [x] `src/pages/supermarket/productCompany/ProductCompanyTaxCouponForm.vue` — `v-file-input` mais próximo dos botões Confirm/Clear/Close (sem alteração: mesmo espaçamento dos demais formulários em diálogo)
 - [x] `src/pages/statement/statement/StatementForm.vue` — campos StatementType e Statement File na abertura do extrato
 
 ---
