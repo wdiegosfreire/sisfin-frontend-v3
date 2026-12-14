@@ -9,33 +9,37 @@
 	</v-app-bar>
 
 	<df-period :month="month" :year="year" @periodChange="periodChange"></df-period>
-	<span v-if="showSearchField">
-		<df-grid>
-			<v-autocomplete v-model="filter.statementType"
-				label="Statement Type"
-				item-title="name"
-				item-value="identity"
-				:items="statementTypeListCombo"
-				@update:modelValue="periodChange(month, year)"
-				clearable return-object>
+	<template v-if="showSearchField">
+		<v-row dense class="mb-1">
+			<v-col cols="12" md="6">
+				<v-autocomplete v-model="filter.statementType"
+					label="Statement Type"
+					item-title="name"
+					item-value="identity"
+					:items="statementTypeListCombo"
+					@update:modelValue="periodChange(month, year)"
+					clearable return-object>
 
-				<template #item="{ item, props }">
-					<v-list-item v-bind="props"><template #title>{{ item.raw.bank.name }} :: {{ item.raw.name }}</template></v-list-item>
-				</template>
-				<template #selection="{ item }">
-					<span>{{ item.raw.bank.name }} :: {{ item.raw.name }}</span>
-				</template>
-			</v-autocomplete>
-			<v-autocomplete v-model="filter.status"
-				label="Status"
-				item-title="name"
-				item-value="identity"
-				:items="statusListCombo"
-				@update:modelValue="periodChange(month, year)"
-				clearable return-object>
-			</v-autocomplete>
-		</df-grid>
-	</span>
+					<template #item="{ item, props }">
+						<v-list-item v-bind="props"><template #title>{{ item.raw.bank.name }} :: {{ item.raw.name }}</template></v-list-item>
+					</template>
+					<template #selection="{ item }">
+						<span>{{ item.raw.bank.name }} :: {{ item.raw.name }}</span>
+					</template>
+				</v-autocomplete>
+			</v-col>
+			<v-col cols="12" md="6">
+				<v-autocomplete v-model="filter.status"
+					label="Status"
+					item-title="name"
+					item-value="identity"
+					:items="statusListCombo"
+					@update:modelValue="periodChange(month, year)"
+					clearable return-object>
+				</v-autocomplete>
+			</v-col>
+		</v-row>
+	</template>
 
 	<statement-result :collection="appStore.globalResult"
 		@accessEdition="accessEdition"
@@ -65,13 +69,12 @@ import statementService from "@/pages/statement/statement/statementService.js";
 import StatementResult from "@/pages/statement/statement/StatementResult.vue";
 import StatementForm from "@/pages/statement/statement/StatementForm.vue";
 
-import DfGrid from "@/components/grid/Grid.vue";
 import DfPeriod from "@/components/df-period/Period.vue";
 
 export default {
 	name: "Statement",
 
-	components: { StatementResult, StatementForm, DfPeriod, DfGrid },
+	components: { StatementResult, StatementForm, DfPeriod },
 
 	mixins: [statementService],
 
