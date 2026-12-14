@@ -45,7 +45,7 @@ O `df-grid` tem `grid-row-gap: 8px` apenas **dentro** de um mesmo grid. Entre um
 
 Não estavam na análise original; migrar para concluir a remoção do `df-grid`.
 
-- [ ] `src/components/df-input/InputPeriod.vue`
+- [x] `src/components/df-input/InputPeriod.vue` — removido (componente não utilizado)
 - [ ] `src/pages/statement/statement/Statement.vue` — filtros abaixo do período
 - [ ] `src/pages/statement/statement/StatementResult.vue`
 - [ ] `src/pages/supermarket/productCompany/ProductCompanyTaxCouponForm.vue`
@@ -102,7 +102,7 @@ O espaço removido ficava entre os campos e/ou entre o último campo e os botõe
   - [ ] `src/components/df-input/InputFilter.vue`
   - [ ] `src/components/df-input/InputMask.vue`
   - [ ] `src/components/df-input/InputMoney.vue`
-  - [ ] `src/components/df-input/InputPeriod.vue`
+  - [x] `src/components/df-input/InputPeriod.vue` — removido (componente não utilizado)
   - [ ] `src/components/df-autocomplete/AutocompleteAccount.vue`
 
 ---

@@ -17,7 +17,6 @@ declare module 'vue' {
     InputFilter: typeof import('./src/components/df-input/InputFilter.vue')['default']
     InputMask: typeof import('./src/components/df-input/InputMask.vue')['default']
     InputMoney: typeof import('./src/components/df-input/InputMoney.vue')['default']
-    InputPeriod: typeof import('./src/components/df-input/InputPeriod.vue')['default']
     Line: typeof import('./src/components/df-chart/Line.vue')['default']
     Loading: typeof import('./src/components/loading/Loading.vue')['default']
     OutputBarcode: typeof import('./src/components/df-output/OutputBarcode.vue')['default']
