@@ -53,7 +53,7 @@ Não estavam na análise original; migrar para concluir a remoção do `df-grid`
 - [x] `src/pages/vehicle/Vehicle.vue`
 - [x] `src/pages/wishList/WishList.vue`
 
-Quando nenhum arquivo usar mais `df-grid`, avaliar a remoção de `src/components/grid/Grid.vue`.
+- [x] `src/components/grid/Grid.vue` — removido após a migração de todos os arquivos (nenhum uso restante de `df-grid` nem das suas classes CSS)
 
 ### Padrão adotado na migração
 
