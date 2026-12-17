@@ -25,20 +25,22 @@
 					<v-col cols="12" md="3">
 						<df-input-mask v-model="company.taxNumber" label="Tax Number" :tabindex="!!company.identity ? -1 : ''" mask="##.###.###/####-##" :readonly="!!company.identity" />
 					</v-col>
-					<v-col cols="9">
+					<v-col cols="12" md="6">
 						<v-text-field v-model="company.address.street" label="Street" />
 					</v-col>
-					<v-col cols="3">
+					<v-col cols="4" md="2">
 						<v-text-field v-model="company.address.number" label="Number" />
 					</v-col>
-
+					<v-col cols="8" md="4">
+						<v-text-field v-model="company.address.complement" label="Complement" />
+					</v-col>
 					<v-col cols="12" md="6">
 						<v-text-field v-model="company.address.neighborhood" label="Neighborhood" />
 					</v-col>
-					<v-col cols="6" md="3">
+					<v-col cols="6" md="2">
 						<df-input-mask v-model="company.address.zipCode" label="Zip Code" mask="#####-###" />
 					</v-col>
-					<v-col cols="6" md="3">
+					<v-col cols="6" md="4">
 						<v-text-field v-model="company.address.city" label="City" />
 					</v-col>
 				</v-row>

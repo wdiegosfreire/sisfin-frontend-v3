@@ -20,7 +20,7 @@
 				<v-col cols="12">
 					<v-autocomplete @update:modelValue="balanceAccountSelectedUpdate" v-model="balanceAccountSelected" label="Balance Account" item-value="identity" :item-title="traceAccount" :items="accountListBalanceCombo" return-object />
 				</v-col>
-				<v-col v-for="(label, index) in incomingOutcomingSummaryTableData.labels" :key="index" cols="12" md="4" lg="2">
+				<v-col v-for="(label, index) in incomingOutcomingSummaryTableData.labels" :key="index" cols="12" sm="6" md="4" lg="2">
 					<v-card elevation="8" class="h-100">
 						<v-card-title class="text-h5">{{ label }}</v-card-title>
 						<v-table>
@@ -46,7 +46,7 @@
 				<v-col cols="12">
 					<v-autocomplete @update:modelValue="outcomingAccountSelectedUpdate" v-model="outcomingAccountSelected" label="Outcoming Account" item-value="level" :item-title="traceAccount" :items="accountListOutcomingCombo" return-object />
 				</v-col>
-				<v-col v-for="(mapData, mapKey) in outcomingSummaryPieChart" :key="mapKey" cols="12" md="4" lg="2">
+				<v-col v-for="(mapData, mapKey) in outcomingSummaryPieChart" :key="mapKey" cols="12" sm="6" md="4" lg="2">
 					<v-card elevation="8" class="h-100">
 						<v-card-title class="text-h5">{{ mapKey }}</v-card-title>
 						<pie-chart :chartData="mapData" />

@@ -15,12 +15,11 @@
 					</v-col>
 
 					<v-col cols="12" md="6">
-						<v-autocomplete label="Product Category" v-model="product.productCategory" item-title="name" item-value="identity" :items="productCategoryListCombo" return-object autofocus />
+						<v-autocomplete v-model="product.productCategory" label="Product Category" item-title="name" item-value="identity" :items="productCategoryListCombo" return-object autofocus />
 					</v-col>
 					<v-col cols="12" md="6">
-						<v-autocomplete label="Brand" v-model="product.brand" item-title="name" item-value="identity" :items="brandListCombo" return-object />
+						<v-autocomplete v-model="product.brand" label="Brand" item-title="name" item-value="identity" :items="brandListCombo" return-object />
 					</v-col>
-
 					<v-col cols="6" md="3">
 						<v-text-field label="Items per Barcode" type="number" min="1" v-model.number="product.itemPerBarcode" />
 					</v-col>
@@ -44,6 +43,23 @@
 				<div class="text-subtitle-1 mb-3">Product Information</div>
 
 				<v-row dense>
+					<v-col cols="12">
+						<v-autocomplete
+							label="Existing Information"
+							placeholder="Select One"
+							persistent-placeholder
+							v-model="selectedProductInfo"
+							:items="productInfoListCombo"
+							:item-title="traceProductInfo"
+							:item-value="productInfoKey"
+							:disabled="!product.productCategory"
+							no-data-text="No information found for this category."
+							@update:model-value="applyProductInfo"
+							return-object
+							clearable
+						/>
+					</v-col>
+
 					<v-col cols="3" md="1">
 						<v-text-field label="Order" :model-value="nextProductInfoOrder()" tabindex="-1" readonly />
 					</v-col>
@@ -106,6 +122,8 @@ import { useAppStore } from '@/stores/app';
 
 import message from "@/components/mixins/message.js";
 
+import { findProductInfoList } from "@/utils/queryService.js";
+
 export default {
 	name: "ProductForm",
 
@@ -142,6 +160,8 @@ export default {
 		return {
 			product: this.formData,
 			productInfo: this.newProductInfo(),
+			productInfoListCombo: [],
+			selectedProductInfo: null,
 			productInfoHeaders: [
 				{ title: "Order", key: "order", align: "end", width: 100, sortable: false },
 				{ title: "Property", key: "productProperty", align: "start", sortable: false, value: item => item.productProperty?.name ?? "" },
@@ -168,6 +188,14 @@ export default {
 		});
 
 		this.product.productInfoList.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+
+		this.loadProductInfoListCombo();
+	},
+
+	watch: {
+		"product.productCategory.identity"() {
+			this.loadProductInfoListCombo();
+		}
 	},
 
 	methods: {
@@ -276,6 +304,7 @@ export default {
 			});
 
 			this.productInfo = this.newProductInfo();
+			this.selectedProductInfo = null;
 		},
 
 		removeProductInfo(item) {
@@ -312,6 +341,46 @@ export default {
 
 			[list[index], list[target]] = [list[target], list[index]];
 			this.reorderProductInfoList();
+		},
+
+		async loadProductInfoListCombo() {
+			this.productInfoListCombo = [];
+			this.selectedProductInfo = null;
+
+			const productCategoryIdentity = this.product.productCategory?.identity;
+
+			if (!productCategoryIdentity)
+				return;
+
+			try {
+				this.productInfoListCombo = await findProductInfoList(productCategoryIdentity);
+			}
+			catch (error) {
+				this.$_message_handleError(error);
+			}
+		},
+
+		applyProductInfo(item) {
+			if (!item)
+				return;
+
+			const propertyIdentity = item.productPropertyIdentity;
+			this.productInfo.productProperty = this.productPropertyListTable.find(property => property.identity === propertyIdentity) ?? { identity: propertyIdentity, name: item.productPropertyName };
+			this.productInfo.description = item.description ?? "";
+		},
+
+		traceProductInfo(item) {
+			if (!item)
+				return "";
+
+			return [item.productPropertyName, item.description].filter(Boolean).join(" :: ");
+		},
+
+		productInfoKey(item) {
+			if (!item)
+				return null;
+
+			return `${item.productPropertyIdentity}|${item.description}`;
 		},
 
 		traceMeasurementUnit(item) {
