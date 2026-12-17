@@ -64,6 +64,7 @@ export default {
 				{ title: "Tax Number", key: "taxNumber", align: "start", width: "180px" },
 				{ title: "Street", key: "address.street", align: "start" },
 				{ title: "Number", key: "address.number", align: "start" },
+				{ title: "Complement", key: "address.complement", align: "start" },
 				{ title: "Neighborhood", key: "address.neighborhood", align: "start" },
 				{ title: "City", key: "address.city", align: "start" },
 				{ title: "Status", key: "isInactive", align: "start" },
